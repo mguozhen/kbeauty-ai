@@ -1,0 +1,39 @@
+schema: paperclip/v1
+
+agents:
+  kbeauty-ceo:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-opus-4-7
+
+  consultant-cn:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-opus-4-7
+    inputs:
+      env:
+        ANTHROPIC_API_KEY:
+          kind: secret
+          requirement: required
+
+  clinic-ops-kr:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-sonnet-4-6
+
+  booking-ops:
+    adapter:
+      type: claude_local
+      config:
+        model: claude-sonnet-4-6
+    inputs:
+      env:
+        TRIPCOM_API_KEY:
+          kind: secret
+          requirement: optional
+        AGODA_AFFILIATE_ID:
+          kind: secret
+          requirement: optional
